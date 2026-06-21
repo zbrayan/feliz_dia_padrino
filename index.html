@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Día del Padre · Padrino</title>
+  <!-- Fuentes serias y poéticas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset y fondo */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1a1410; /* base oscura */
+      font-family: 'Cormorant Garamond', serif;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Fondo con degradado sutil y textura */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, #3d2c1e, #1a1410 80%);
+      z-index: 0;
+      opacity: 0.9;
+    }
+
+    /* Capa de partículas (burbujas / hojas) */
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Contenedor principal */
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      width: 100%;
+      padding: 3rem 2.5rem;
+      background: rgba(30, 24, 20, 0.7);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(210, 180, 140, 0.25);
+      border-radius: 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(210, 180, 140, 0.1);
+      text-align: center;
+      animation: fadeInUp 1.8s ease forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Iconos / emblemas */
+    .emblems {
+      display: flex;
+      justify-content: center;
+      gap: 1.8rem;
+      margin-bottom: 1.8rem;
+      font-size: 2.8rem;
+      color: #c9b08a;
+      letter-spacing: 0.1em;
+      opacity: 0.7;
+    }
+
+    .emblems span {
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+      transition: transform 0.3s ease;
+    }
+
+    .emblems span:hover {
+      transform: scale(1.1);
+    }
+
+    /* Título principal */
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-style: italic;
+      font-size: clamp(2.8rem, 10vw, 4.5rem);
+      color: #f0e2d0;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .title small {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 0.45em;
+      letter-spacing: 0.15em;
+      color: #b8a48a;
+      text-shadow: none;
+      margin-top: 0.2rem;
+    }
+
+    /* Verso poético — NUEVO VERSO */
+    .verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: clamp(1.3rem, 4vw, 1.9rem);
+      color: #dac9b5;
+      line-height: 1.6;
+      margin: 1.8rem 0 2.2rem;
+      padding: 0 0.5rem;
+      border-top: 1px solid rgba(210, 180, 140, 0.2);
+      border-bottom: 1px solid rgba(210, 180, 140, 0.2);
+      padding: 1.2rem 0;
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+
+    .verse .highlight {
+      font-weight: 600;
+      color: #e8d5b0;
+    }
+
+    /* Dedicatoria y firma */
+    .dedication {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.3rem;
+      color: #b8a48a;
+      letter-spacing: 0.08em;
+      margin-top: 1.2rem;
+    }
+
+    .dedication strong {
+      font-weight: 600;
+      color: #dac9b5;
+      font-style: italic;
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #7a6a5a;
+      letter-spacing: 0.1em;
+      border-top: 1px solid rgba(210, 180, 140, 0.1);
+      padding-top: 1.2rem;
+    }
+
+    /* Animación suave para los emblemas */
+    .emblems span:nth-child(1) { animation: floatIcon 4s ease-in-out infinite; }
+    .emblems span:nth-child(2) { animation: floatIcon 4s ease-in-out 1.2s infinite; }
+    .emblems span:nth-child(3) { animation: floatIcon 4s ease-in-out 2.4s infinite; }
+
+    @keyframes floatIcon {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.2rem; }
+      .emblems { gap: 1.2rem; font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas para partículas (burbujas / hojas) -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Tarjeta principal -->
+  <div class="card">
+    <div class="emblems">
+      <span>📖</span>
+      <span>✍️</span>
+      <span>🍺</span>
+    </div>
+
+    <h1 class="title">
+      Feliz Día, Padrino
+      <small>— con admiración y gratitud —</small>
+    </h1>
+
+    <!-- NUEVO VERSO -->
+    <div class="verse">
+      “En el lomo del libro tu temple reposa,<br />
+      y en la espuma ligera tu risa se posa.<br />
+      Hoy, padrino, tu ejemplo me guía y me nombra,<br />
+      brindo por tu palabra, <span class="highlight">sabia y serena</span>.”
+    </div>
+
+    <div class="dedication">
+      Con cariño, <strong>tu ahijado</strong>
+    </div>
+
+    <div class="footer-note">
+      • 19 de Junio del 2026 • Brayan Gabriel •
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width, height;
+      let particles = [];
+      const PARTICLE_COUNT = 55;
+
+      // Configuración de partículas: pueden ser burbujas de cerveza o pequeños fragmentos
+      function initParticles() {
+        particles = [];
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: 2 + Math.random() * 8,
+            speedY: 0.2 + Math.random() * 0.6,
+            speedX: (Math.random() - 0.5) * 0.15,
+            opacity: 0.15 + Math.random() * 0.4,
+            color: `hsl(${30 + Math.random() * 20}, ${40 + Math.random() * 30}%, ${60 + Math.random() * 25}%)`,
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
+      }
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+        initParticles();
+      }
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, width, height);
+        for (let p of particles) {
+          // Movimiento ascendente (como burbujas) con desplazamiento horizontal suave
+          p.y -= p.speedY;
+          p.x += Math.sin(p.phase + p.y * 0.008) * 0.2 + p.speedX;
+
+          // Rebote / reinicio
+          if (p.y < -20) {
+            p.y = height + 20;
+            p.x = Math.random() * width;
+            p.speedY = 0.2 + Math.random() * 0.6;
+          }
+          if (p.x < -20) p.x = width + 20;
+          if (p.x > width + 20) p.x = -20;
+
+          // Dibujar con transparencia y brillo
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.opacity * 0.6;
+          ctx.fill();
+
+          // Resplandor sutil
+          ctx.shadowColor = 'rgba(210, 180, 140, 0.15)';
+          ctx.shadowBlur = 12;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      function animate() {
+        drawParticles();
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      animate();
+
+      // Opcional: ajustar partículas al cambiar orientación
+    })();
+  </script>
+</body>
+</html>
